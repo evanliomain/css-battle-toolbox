@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  * @vitest-environment-options {"url": "https://cssbattle.dev/versus/play/abc"}
  */
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { tagVersusColumns, untagVersusColumns } from "./versus-layout";
 
 const ROOM = `
@@ -59,5 +59,29 @@ describe("versus layout", () => {
       document.querySelectorAll("[class*=container__item--]"),
     ).toHaveLength(0);
     expect(document.querySelector("#target").className).toBe("");
+  });
+
+  it("tags columns rendered later, and lets go when leaving the room", async () => {
+    document.body.innerHTML = ROOM;
+    // The module's own navigation hook ran at import, on this Versus URL.
+    await vi.waitFor(() => {
+      expect(document.querySelector("#preview").className).toBe(
+        "container__item--output",
+      );
+    });
+
+    window.history.pushState({}, "", "/daily");
+    await vi.waitFor(() =>
+      expect(
+        document.querySelectorAll("[class*=container__item--]"),
+      ).toHaveLength(0),
+    );
+
+    // Out of Versus, a re-render is left alone.
+    document.body.innerHTML = ROOM;
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(
+      document.querySelectorAll("[class*=container__item--]"),
+    ).toHaveLength(0);
   });
 });

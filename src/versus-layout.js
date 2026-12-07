@@ -54,20 +54,20 @@ let frame = 0;
 function stop() {
   observer?.disconnect();
   observer = null;
-  cancelAnimationFrame(frame);
+  clearTimeout(frame);
   frame = 0;
   untagVersusColumns();
 }
 
-// The editor mutates on every keystroke: tag once per frame, not per mutation.
+// The editor mutates on every keystroke: tag once per tick, not per mutation.
 function schedule() {
   if (0 !== frame) {
     return;
   }
-  frame = requestAnimationFrame(() => {
+  frame = setTimeout(() => {
     frame = 0;
     tagVersusColumns();
-  });
+  }, 0);
 }
 
 onNavigate((href) => {
