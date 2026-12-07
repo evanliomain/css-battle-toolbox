@@ -1,3 +1,7 @@
+# 2.4.0
+
+- Versus: The tools now show up in a Versus room, next to the editor, the output and the target, as they do in a solo battle. The leaderboard stays on solo battles, a room having none
+
 # 2.3.1
 
 - DOM tool: The tag names stay upright at the corner of each shape when the `html` is moved or turned, as by an `offset` or a `rotate`, instead of turning and sliding with it
