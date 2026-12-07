@@ -1,8 +1,9 @@
 import { htmlToElement } from "./utils/html-to-element";
 import { mount } from "./utils/mount";
-import { targetId } from "./utils/spa-router";
+import { isSoloPlayPage, targetId } from "./utils/spa-router";
 
 mount("leaderboard-tools", {
+  when: isSoloPlayPage,
   selectors: {
     // The rank goes into the second stats box, so wait until both exist.
     statsHstack: () =>

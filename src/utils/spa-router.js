@@ -70,9 +70,30 @@ export function mountKey(href = window.location.href) {
   return pathname(href);
 }
 
-/** @param {string} [href] */
+/**
+ * A battle you play: the solo /play/<id> page, or a Versus room at
+ * /versus/play/<id>. Versus has its own layout, which `versus-layout` maps back
+ * onto the solo one, so every tool gated on this works on both.
+ *
+ * @param {string} [href]
+ */
 export function isPlayPage(href = window.location.href) {
+  return /^\/(versus\/)?play\/[^/]+/.test(pathname(href));
+}
+
+/**
+ * Only the solo /play/<id> page. For what has no Versus counterpart, like the
+ * leaderboard of a battle: a room id is not a battle id.
+ *
+ * @param {string} [href]
+ */
+export function isSoloPlayPage(href = window.location.href) {
   return /^\/play\/[^/]+/.test(pathname(href));
+}
+
+/** @param {string} [href] */
+export function isVersusPage(href = window.location.href) {
+  return /^\/versus\/play\/[^/]+/.test(pathname(href));
 }
 
 /** @param {string} [href] */
@@ -81,14 +102,18 @@ export function isDailyPage(href = window.location.href) {
 }
 
 /**
- * The battle id of a /play/<id> URL, or "" elsewhere. Parsing the pathname
- * keeps query strings and trailing slashes out of the id.
+ * The id of a /play/<id> URL, or "" elsewhere. A Versus room gives its own id,
+ * prefixed so it can never collide with a battle's. Parsing the pathname keeps
+ * query strings and trailing slashes out of the id.
  *
  * @param {string} [href]
  */
 export function targetId(href = window.location.href) {
-  const match = /^\/play\/([^/]+)/.exec(pathname(href));
-  return null === match ? "" : match[1];
+  const match = /^\/(versus\/)?play\/([^/]+)/.exec(pathname(href));
+  if (null === match) {
+    return "";
+  }
+  return undefined === match[1] ? match[2] : `versus-${match[2]}`;
 }
 
 function pathname(href) {

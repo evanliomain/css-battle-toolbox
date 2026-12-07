@@ -3,7 +3,14 @@
  * @vitest-environment-options {"url": "https://cssbattle.dev/play/123"}
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { isDailyPage, isPlayPage, mountKey, targetId } from "./spa-router";
+import {
+  isDailyPage,
+  isPlayPage,
+  isSoloPlayPage,
+  isVersusPage,
+  mountKey,
+  targetId,
+} from "./spa-router";
 
 describe("mountKey", () => {
   it.each`
@@ -184,5 +191,30 @@ describe("onNavigate", () => {
       "[cbt] navigation listener threw",
       expect.any(Error),
     );
+  });
+});
+
+describe("Versus pages", () => {
+  it.each`
+    href                                           | play     | solo     | versus
+    ${"https://cssbattle.dev/versus/play/abc"}     | ${true}  | ${false} | ${true}
+    ${"https://cssbattle.dev/versus/play/abc/"}    | ${true}  | ${false} | ${true}
+    ${"https://cssbattle.dev/versus/play/abc?x=1"} | ${true}  | ${false} | ${true}
+    ${"https://cssbattle.dev/versus"}              | ${false} | ${false} | ${false}
+    ${"https://cssbattle.dev/versus/play"}         | ${false} | ${false} | ${false}
+    ${"https://cssbattle.dev/versus/tournaments"}  | ${false} | ${false} | ${false}
+    ${"https://cssbattle.dev/play/123"}            | ${true}  | ${true}  | ${false}
+  `("$href", ({ href, play, solo, versus }) => {
+    expect(isPlayPage(href)).toBe(play);
+    expect(isSoloPlayPage(href)).toBe(solo);
+    expect(isVersusPage(href)).toBe(versus);
+  });
+
+  it("prefixes a room id so it cannot collide with a battle id", () => {
+    expect(targetId("https://cssbattle.dev/versus/play/abc?x=1")).toBe(
+      "versus-abc",
+    );
+    expect(targetId("https://cssbattle.dev/play/abc")).toBe("abc");
+    expect(targetId("https://cssbattle.dev/versus")).toBe("");
   });
 });

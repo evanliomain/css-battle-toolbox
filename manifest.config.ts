@@ -34,6 +34,7 @@ export default defineManifest(async (env) => ({
     // current URL through the `when` predicate of `src/utils/mount.js`.
     {
       js: [
+        "src/versus-layout.js",
         "src/unit-tools.js",
         "src/color-tools.js",
         "src/editor-buttons.js",
