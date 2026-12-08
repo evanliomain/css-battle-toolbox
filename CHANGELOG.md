@@ -1,3 +1,7 @@
+# 2.4.1
+
+- Versus: revert versus, didn't work on daily anymore
+
 # 2.4.0
 
 - Versus: The tools now show up in a Versus room, next to the editor, the output and the target, as they do in a solo battle. The leaderboard stays on solo battles, a room having none
