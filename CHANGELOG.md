@@ -1,3 +1,7 @@
+# 2.4.2
+
+- Fix: The tools work again on the solo and daily battles, where the Versus support had taken the output, target and editor classes off the page
+
 # 2.4.1
 
 - Versus: revert versus, didn't work on daily anymore
