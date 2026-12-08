@@ -26,48 +26,52 @@ const COLUMNS = [
   },
 ];
 
-const OWN_CLASSES = COLUMNS.map(({ cls }) => cls);
+/**
+ * What this module added, node by node. The solo page carries these very classes
+ * from cssbattle itself, so removing "every node with the class" on leaving would
+ * strip them from the real layout: only what we put there is ours to take back.
+ */
+const tagged = new Map();
 
 /** Tags whatever column is on the page. Idempotent. */
 export function tagVersusColumns(root = document) {
   COLUMNS.forEach(({ selector, cls, filter = () => true }) => {
     root.querySelectorAll(selector).forEach((node) => {
-      if (filter(node)) {
-        node.classList.add(cls);
+      if (!filter(node) || node.classList.contains(cls)) {
+        return;
       }
+      node.classList.add(cls);
+      tagged.set(node, [...(tagged.get(node) ?? []), cls]);
     });
   });
 }
 
-/** Takes the classes back, so leaving Versus leaves the page as it was. */
-export function untagVersusColumns(root = document) {
-  OWN_CLASSES.forEach((cls) => {
-    root
-      .querySelectorAll(`.${cls}`)
-      .forEach((node) => node.classList.remove(cls));
-  });
+/** Takes back the classes this module added, and only those. */
+export function untagVersusColumns() {
+  tagged.forEach((classes, node) => node.classList.remove(...classes));
+  tagged.clear();
 }
 
 let observer = null;
-let frame = 0;
+let timer = 0;
 
 function stop() {
   observer?.disconnect();
   observer = null;
-  cancelAnimationFrame(frame);
-  frame = 0;
+  clearTimeout(timer);
+  timer = 0;
   untagVersusColumns();
 }
 
-// The editor mutates on every keystroke: tag once per frame, not per mutation.
+// The editor mutates on every keystroke: tag once per tick, not per mutation.
 function schedule() {
-  if (0 !== frame) {
+  if (0 !== timer) {
     return;
   }
-  frame = requestAnimationFrame(() => {
-    frame = 0;
+  timer = setTimeout(() => {
+    timer = 0;
     tagVersusColumns();
-  });
+  }, 0);
 }
 
 onNavigate((href) => {
