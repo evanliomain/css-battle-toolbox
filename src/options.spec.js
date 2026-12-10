@@ -203,6 +203,7 @@ describe("options page", () => {
         grid: true,
         outline: true,
         background: false,
+        pixelDiff: false,
       },
     };
 
