@@ -40,7 +40,11 @@
   z-index: -1;
 }
 
-.container__item--editor:has(.content-highlighted) .incrementor-panel {
+:is(
+    .container__item--editor,
+    :where([class*="versus"][class*="editorContainer"])
+  ):has(.content-highlighted)
+  .incrementor-panel {
   z-index: 0;
 }
 

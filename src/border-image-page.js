@@ -20,6 +20,7 @@ import {
   toRender,
   unitSizes,
 } from "./utils/clip-path-target";
+import { EDITOR } from "./utils/battle-columns";
 import { BAR_ANCHOR, RENDER, RENDER_CONTAINER } from "./utils/clip-path-tool";
 import { unitFactor } from "./utils/clip-path-geometry";
 import { ATTACH_EVENT, DETACH_EVENT } from "./utils/border-image-tool";
@@ -58,7 +59,6 @@ import { isPlayPage } from "./utils/spa-router";
 
 const OVERLAY_ID = "cbt-border-image";
 /** The column of the code: the panel stays right of it. */
-const EDITOR_COLUMN = ".container__item--editor";
 /** The least height of the panel, when the output is low on the screen. */
 const PANEL_MIN_HEIGHT = 240;
 /** Tells our edits apart from the user's typing. */
@@ -427,7 +427,7 @@ function emit(data) {
  */
 function placeSidebar() {
   const { style } = sidebar.element;
-  const editor = document.querySelector(EDITOR_COLUMN);
+  const editor = document.querySelector(EDITOR);
   const output = document.querySelector(BAR_ANCHOR);
   if (null === editor || null === output) {
     // cssbattle's own place, on the right.

@@ -1,4 +1,5 @@
 import "./screenshot-tools.css";
+import { OUTPUT } from "./utils/battle-columns";
 import { captureTab } from "./utils/capture-tab";
 import { download, getFormattedDate } from "./utils/download";
 import { htmlToElement } from "./utils/html-to-element";
@@ -17,8 +18,7 @@ mount("screenshot-tools", {
     // The left end of the header, where output-tools drops the "Output"
     // title. Not the strip of checkboxes on the right: options-effect.css hides
     // the output tools by their position in it.
-    header:
-      ".container__item--output .item__header > :first-child:not(.header__extra-info)",
+    header: `${OUTPUT} .item__header > :first-child:not(.header__extra-info)`,
     targetContainer: ".target-container",
   },
   init({ header, targetContainer }, onCleanup) {

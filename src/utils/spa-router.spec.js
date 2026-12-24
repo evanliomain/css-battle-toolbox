@@ -8,6 +8,7 @@ import {
   isPlayPage,
   isSoloPlayPage,
   isVersusPage,
+  levelId,
   mountKey,
   targetId,
 } from "./spa-router";
@@ -210,11 +211,20 @@ describe("Versus pages", () => {
     expect(isVersusPage(href)).toBe(versus);
   });
 
-  it("prefixes a room id so it cannot collide with a battle id", () => {
+  it("files the Versus data of a target apart from its solo data", () => {
     expect(targetId("https://cssbattle.dev/versus/play/abc?x=1")).toBe(
       "versus-abc",
     );
     expect(targetId("https://cssbattle.dev/play/abc")).toBe("abc");
     expect(targetId("https://cssbattle.dev/versus")).toBe("");
+  });
+
+  it.each`
+    href                                           | id
+    ${"https://cssbattle.dev/versus/play/abc?x=1"} | ${"abc"}
+    ${"https://cssbattle.dev/play/abc/"}           | ${"abc"}
+    ${"https://cssbattle.dev/versus"}              | ${""}
+  `("reads the target $id from $href", ({ href, id }) => {
+    expect(levelId(href)).toBe(id);
   });
 });

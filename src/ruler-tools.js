@@ -1,4 +1,5 @@
 import "./ruler-tools.css";
+import { TARGET } from "./utils/battle-columns";
 import { htmlToElement } from "./utils/html-to-element";
 import { mount } from "./utils/mount";
 
@@ -8,7 +9,7 @@ const TARGET_HEIGHT = 300;
 
 mount("ruler-tools", {
   selectors: {
-    img: ".container__item--target .levelpage__target",
+    img: `${TARGET} .levelpage__target`,
   },
   init({ img }, onCleanup) {
     const ruler = htmlToElement(template());

@@ -72,8 +72,8 @@ export function mountKey(href = window.location.href) {
 
 /**
  * A battle you play: the solo /play/<id> page, or a Versus room at
- * /versus/play/<id>. Versus has its own layout, which `versus-layout` maps back
- * onto the solo one, so every tool gated on this works on both.
+ * /versus/play/<id>. Versus has its own layout: `battle-columns` selects the
+ * columns of both, so every tool gated on this works on both.
  *
  * @param {string} [href]
  */
@@ -83,7 +83,7 @@ export function isPlayPage(href = window.location.href) {
 
 /**
  * Only the solo /play/<id> page. For what has no Versus counterpart, like the
- * leaderboard of a battle: a room id is not a battle id.
+ * leaderboard, whose stats box a room does not show.
  *
  * @param {string} [href]
  */
@@ -102,18 +102,25 @@ export function isDailyPage(href = window.location.href) {
 }
 
 /**
- * The id of a /play/<id> URL, or "" elsewhere. A Versus room gives its own id,
- * prefixed so it can never collide with a battle's. Parsing the pathname keeps
- * query strings and trailing slashes out of the id.
+ * The id of the target on screen, or "" elsewhere: Versus URLs hold the id of the
+ * target too, not of the room. Parsing the pathname keeps query strings and
+ * trailing slashes out of the id.
+ *
+ * @param {string} [href]
+ */
+export function levelId(href = window.location.href) {
+  return /^\/(?:versus\/)?play\/([^/]+)/.exec(pathname(href))?.[1] ?? "";
+}
+
+/**
+ * What the extension files its own data under: the id of the target, prefixed in
+ * Versus, so that a match never starts from the code saved on the solo page.
  *
  * @param {string} [href]
  */
 export function targetId(href = window.location.href) {
-  const match = /^\/(versus\/)?play\/([^/]+)/.exec(pathname(href));
-  if (null === match) {
-    return "";
-  }
-  return undefined === match[1] ? match[2] : `versus-${match[2]}`;
+  const id = levelId(href);
+  return isVersusPage(href) ? `versus-${id}` : id;
 }
 
 function pathname(href) {

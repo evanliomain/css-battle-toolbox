@@ -8,6 +8,7 @@ import {
 } from "./dom-tools/ghost-frame";
 import { createHiddenLayers } from "./dom-tools/hidden-layers";
 import { renderLabels } from "./dom-tools/tag-labels";
+import { OUTPUT } from "./utils/battle-columns";
 import { htmlToElement } from "./utils/html-to-element";
 import { mount } from "./utils/mount";
 import { removeStale } from "./utils/remove-stale";
@@ -24,7 +25,7 @@ const OBSERVE = {
 
 mount("dom-tools", {
   selectors: {
-    container: ".container__item--output .item__content :first-child",
+    container: `${OUTPUT} .item__content :first-child`,
     targetContainer: ".target-container",
     // Excludes the extension's own iframes, which a bare "iframe" could match:
     // unit-tools' calculator, leaderboard-tools' scraper, and this tool's own

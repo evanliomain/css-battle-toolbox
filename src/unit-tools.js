@@ -1,3 +1,4 @@
+import { TARGET } from "./utils/battle-columns";
 import { changeCode } from "./utils/change-code";
 import { htmlToElement } from "./utils/html-to-element";
 import { mount } from "./utils/mount";
@@ -40,7 +41,7 @@ const RE_ANGLE_UNITS = new RegExp(ANGLE_UNITS.join("|"));
 
 mount("unit-tools", {
   selectors: {
-    container: ".container__item--target .item__content > div",
+    container: `${TARGET} .item__content > div`,
   },
   init({ container }, onCleanup) {
     const calcFrame = createComputeIFrame();

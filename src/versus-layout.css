@@ -1,0 +1,25 @@
+/*
+ * What the tools count on from the solo columns, and the Versus ones lack: a
+ * fixed width, a scroll of their own once the tools make them taller than the
+ * room, and a positioned editor column for the increment panel.
+ */
+:where([class*="versus"][class*="editorContainer"]) {
+  position: relative;
+}
+
+:where(
+    [class*="versus"][class*="previewContainer"],
+    [class*="versus"][class*="targetContainer"]
+  )
+  > :has(> .item__header) {
+  width: 440px;
+  /* The header and the 400x300 render always stay in view. */
+  min-height: 375px;
+  overflow-y: auto;
+
+  > .item__header {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+  }
+}

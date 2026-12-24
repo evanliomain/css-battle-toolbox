@@ -1,4 +1,8 @@
-.container__item--target .item__content {
+:is(
+    .container__item--target,
+    :where([class*="versus"][class*="targetContainer"] > :has(> .item__header))
+  )
+  .item__content {
   position: relative;
 }
 

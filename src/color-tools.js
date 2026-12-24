@@ -1,11 +1,12 @@
 import "./color-tools.css";
+import { TARGET } from "./utils/battle-columns";
 import { htmlToElement } from "./utils/html-to-element";
 import { mount } from "./utils/mount";
 import { showSnackbar } from "./utils/snackbar";
 
 mount("color-tools", {
   selectors: {
-    container: ".container__item--target .item__content > div",
+    container: `${TARGET} .item__content > div`,
     // Without this the mount could succeed before the palette rendered and
     // build an empty swatch list, with no retry to fix it.
     colors: { all: ".colors-list__color" },

@@ -168,6 +168,27 @@ describe("reset-tools", () => {
     expect(editor().textContent).toBe(BOILERPLATE);
   });
 
+  it("leaves a Versus editor alone while cssbattle has code to restore there", async () => {
+    // Versus keeps it under the id of the target, as the solo page does.
+    window.history.replaceState({}, "", "/versus/play/abcdefgh");
+    window.localStorage.setItem("lastCode-abcdefgh", USER_CODE);
+
+    await import("./reset-tools.js");
+    await tick(600);
+
+    expect(editor().textContent).toBe(BOILERPLATE);
+  });
+
+  it("does not start a Versus match from the code saved on the solo page", async () => {
+    window.history.replaceState({}, "", "/versus/play/abcdefgh");
+    window.localStorage.setItem("cbt-lastCode-abcdefgh", USER_CODE);
+
+    await import("./reset-tools.js");
+    await tick(600);
+
+    expect(editor().textContent).toBe(TEMPLATE);
+  });
+
   it("keys a six-character target id on its number", async () => {
     window.history.replaceState({}, "", "/play/000123");
     window.localStorage.setItem("lastCode-123", USER_CODE);
