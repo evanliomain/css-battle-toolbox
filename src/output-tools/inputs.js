@@ -1,12 +1,12 @@
+import { OUTPUT } from "../utils/battle-columns";
+
 /**
  * cssbattle's own labels in the output header, leaving ours out: until
  * cssbattle renders its checkboxes, a plain lookup would land on our options.
  */
 export function cssbattleLabels() {
   return [
-    ...document.querySelectorAll(
-      ".container__item--output .header__extra-info .hstack label",
-    ),
+    ...document.querySelectorAll(`${OUTPUT} .header__extra-info .hstack label`),
   ].filter((label) => null === label.querySelector('[id^="output-"]'));
 }
 

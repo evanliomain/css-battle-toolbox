@@ -1,7 +1,7 @@
 import { changeCode } from "./utils/change-code";
 import { wait } from "./utils/do-async";
 import { mount } from "./utils/mount";
-import { targetId } from "./utils/spa-router";
+import { levelId } from "./utils/spa-router";
 import { BOILERPLATE, loadSavedCode } from "./utils/saved-code";
 
 // How long the boilerplate has to stay in the editor before it is replaced.
@@ -50,7 +50,7 @@ mount("reset-tools", {
  */
 function hasCssbattleSavedCode() {
   try {
-    return null !== window.localStorage.getItem(`lastCode-${levelId()}`);
+    return null !== window.localStorage.getItem(`lastCode-${cssbattleId()}`);
   } catch {
     // Storage blocked: better to skip a reset than to risk losing work.
     return true;
@@ -58,9 +58,9 @@ function hasCssbattleSavedCode() {
 }
 
 // Mirrors how cssbattle derives the id it keys the saved code on: numeric
-// below seven characters, the raw string above.
-function levelId() {
-  const id = targetId();
+// below seven characters, the raw string above. Versus uses the same key as solo.
+function cssbattleId() {
+  const id = levelId();
   return 6 < id.length ? id : parseInt(id, 10);
 }
 

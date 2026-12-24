@@ -1,6 +1,8 @@
 import "./output-tools.css";
+import "./versus-layout.css";
 import { cssbattleLabels, setChecked } from "./output-tools/inputs";
 import { addGroupButtons, GROUPS_ID } from "./output-tools/output-groups";
+import { OUTPUT } from "./utils/battle-columns";
 import { doAsync } from "./utils/do-async";
 import { htmlToElement } from "./utils/html-to-element";
 import { mount } from "./utils/mount";
@@ -19,9 +21,9 @@ mount("output-tools", {
   selectors: {
     // Optional: once we remove it, a re-mount must not wait for it to come back.
     headerTitle: {
-      optional: ".container__item--output .hstack .header__title",
+      optional: `${OUTPUT} .hstack .header__title`,
     },
-    hstack: ".container__item--output .header__extra-info .hstack",
+    hstack: `${OUTPUT} .header__extra-info .hstack`,
     target: ".target-container > div:not(#overlay-grid)",
     targetContainer: ".target-container",
   },

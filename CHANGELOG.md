@@ -1,3 +1,8 @@
+# 2.5.0
+
+- Versus: The tools are back in Versus battles, next to the editor, the preview and the target. They no longer touch the timer nor your opponent's preview, and the solo and daily battles stay as they are
+- Versus: The code cssbattle restores after a refresh is no longer replaced by the template
+
 # 2.4.2
 
 - Fix: The tools work again on the solo and daily battles, where the Versus support had taken the output, target and editor classes off the page

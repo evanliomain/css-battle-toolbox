@@ -12,7 +12,10 @@
  * then cover the editor's scrollbar. Widen it by the column's room: the editor,
  * which takes the space left over, gives it up.
  */
-.container__item--output:has(#output-groups) {
+:is(
+  .container__item--output,
+  :where([class*="versus"][class*="previewContainer"] > :has(> .item__header))
+):has(#output-groups) {
   --cbt-groups-room: 40px;
   width: calc(440px + var(--cbt-groups-room));
 

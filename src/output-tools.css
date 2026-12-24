@@ -1,8 +1,8 @@
-.container__item--output .header__extra-info .hstack label:has(input:checked) {
+:is(.container__item--output, :where([class*="versus"][class*="previewContainer"] > :has(> .item__header))) .header__extra-info .hstack label:has(input:checked) {
   color: var(--clr-brand);
 }
 
-.container__item--output .item__header .header__extra-info .hstack > label {
+:is(.container__item--output, :where([class*="versus"][class*="previewContainer"] > :has(> .item__header))) .item__header .header__extra-info .hstack > label {
   font-size: 0;
 }
 

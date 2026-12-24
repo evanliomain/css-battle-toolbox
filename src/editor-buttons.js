@@ -1,3 +1,4 @@
+import { EDITOR } from "./utils/battle-columns";
 import { addButton } from "./utils/add-button";
 import { changeCode } from "./utils/change-code";
 import { doAsync } from "./utils/do-async";
@@ -11,7 +12,7 @@ const HIDDEN_BUTTONS = [3, 4, 5, 6];
 
 mount("editor-buttons", {
   selectors: {
-    buttonGroup: ".container__item--editor .btn-group",
+    buttonGroup: `${EDITOR} .btn-group`,
   },
   init({ buttonGroup }, onCleanup, signal) {
     const buttons = [

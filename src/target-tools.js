@@ -1,13 +1,14 @@
 import "./target-tools.css";
+import { TARGET } from "./utils/battle-columns";
 import { htmlToElement } from "./utils/html-to-element";
 import { mount } from "./utils/mount";
 
 mount("target-tools", {
   selectors: {
-    img: ".container__item--target img",
+    img: `${TARGET} img`,
     // Both buttons go here. It used to be looked up per button with a bare
     // `return`, so a missing header silently skipped them instead of retrying.
-    container: ".container__item--target .item__header :first-child",
+    container: `${TARGET} .item__header :first-child`,
   },
   init({ container, img }, onCleanup) {
     const buttons = [

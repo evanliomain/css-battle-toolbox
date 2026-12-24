@@ -1,6 +1,8 @@
 // Shared by both halves of the clip-path tool: the content script, and the
 // script it injects into the page.
 
+import { OUTPUT } from "./battle-columns";
+
 /** Asks the page script to follow the current editor. */
 export const ATTACH_EVENT = "cbt-clip-path-attach";
 
@@ -18,5 +20,4 @@ export const RENDER =
 export const RENDER_CONTAINER = ".target-container";
 
 /** What the bar of ready-made shapes follows, below the output. */
-export const BAR_ANCHOR =
-  ".container__item--output .item__content :first-child";
+export const BAR_ANCHOR = `${OUTPUT} .item__content :first-child`;

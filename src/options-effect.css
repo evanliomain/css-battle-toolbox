@@ -1,27 +1,59 @@
 body {
   &.hideSlideAndCompare {
-    .container__item--output .item__header .header__extra-info .hstack {
+    :is(
+        .container__item--output,
+        :where(
+          [class*="versus"][class*="previewContainer"] > :has(> .item__header)
+        )
+      )
+      .item__header
+      .header__extra-info
+      .hstack {
       > label:first-child {
         display: none !important;
       }
     }
   }
   &.hideDifference {
-    .container__item--output .item__header .header__extra-info .hstack {
+    :is(
+        .container__item--output,
+        :where(
+          [class*="versus"][class*="previewContainer"] > :has(> .item__header)
+        )
+      )
+      .item__header
+      .header__extra-info
+      .hstack {
       > label:nth-child(2) {
         display: none !important;
       }
     }
   }
   &.hideTargetOnOutput {
-    .container__item--output .item__header .header__extra-info .hstack {
+    :is(
+        .container__item--output,
+        :where(
+          [class*="versus"][class*="previewContainer"] > :has(> .item__header)
+        )
+      )
+      .item__header
+      .header__extra-info
+      .hstack {
       > label:nth-child(3) {
         display: none !important;
       }
     }
   }
   &.hideGrid {
-    .container__item--output .item__header .header__extra-info .hstack {
+    :is(
+        .container__item--output,
+        :where(
+          [class*="versus"][class*="previewContainer"] > :has(> .item__header)
+        )
+      )
+      .item__header
+      .header__extra-info
+      .hstack {
       > label:nth-child(4) {
         display: none !important;
       }
@@ -32,14 +64,30 @@ body {
       display: none;
     }
 
-    .container__item--output .item__header .header__extra-info .hstack {
+    :is(
+        .container__item--output,
+        :where(
+          [class*="versus"][class*="previewContainer"] > :has(> .item__header)
+        )
+      )
+      .item__header
+      .header__extra-info
+      .hstack {
       > label:nth-child(5) {
         display: none !important;
       }
     }
   }
   &.hideBackground {
-    .container__item--output .item__header .header__extra-info .hstack {
+    :is(
+        .container__item--output,
+        :where(
+          [class*="versus"][class*="previewContainer"] > :has(> .item__header)
+        )
+      )
+      .item__header
+      .header__extra-info
+      .hstack {
       > label:nth-child(6) {
         display: none !important;
       }
@@ -66,8 +114,22 @@ body {
     }
   }
   &.hideSponsor {
-    .container__item--target .item__content > .inner-header,
-    .container__item--target .item__content .sponsor-containerr {
+    :is(
+        .container__item--target,
+        :where(
+          [class*="versus"][class*="targetContainer"] > :has(> .item__header)
+        )
+      )
+      .item__content
+      > .inner-header,
+    :is(
+        .container__item--target,
+        :where(
+          [class*="versus"][class*="targetContainer"] > :has(> .item__header)
+        )
+      )
+      .item__content
+      .sponsor-containerr {
       display: none !important;
     }
   }
@@ -97,12 +159,22 @@ body {
     }
   }
   &.hidePrettify {
-    .container__item--editor .btn-group > [data-hide="true"]:nth-child(1) {
+    :is(
+        .container__item--editor,
+        :where([class*="versus"][class*="editorContainer"])
+      )
+      .btn-group
+      > [data-hide="true"]:nth-child(1) {
       display: none;
     }
   }
   &.hideMinify {
-    .container__item--editor .btn-group > [data-hide="true"]:nth-child(2) {
+    :is(
+        .container__item--editor,
+        :where([class*="versus"][class*="editorContainer"])
+      )
+      .btn-group
+      > [data-hide="true"]:nth-child(2) {
       display: none;
     }
   }
@@ -113,6 +185,12 @@ body {
   }
   &.hideMySolution {
     .container__item--editor .btn-group > [data-hide="true"]:nth-child(4) {
+      display: none;
+    }
+    /* Versus has no Plugins button, so everything sits one place earlier. */
+    [class*="versus"][class*="editorContainer"]
+      .btn-group
+      > [data-hide="true"]:nth-child(3) {
       display: none;
     }
   }
@@ -127,7 +205,12 @@ body {
     }
   }
   &.hideOutputCode {
-    .container__item--output {
+    :is(
+      .container__item--output,
+      :where(
+        [class*="versus"][class*="previewContainer"] > :has(> .item__header)
+      )
+    ) {
       .item__header,
       [class^="Preview_preview__"] {
         display: none;
@@ -135,7 +218,13 @@ body {
     }
   }
   &.hideTarget {
-    .container__item--target .levelpage__target {
+    :is(
+        .container__item--target,
+        :where(
+          [class*="versus"][class*="targetContainer"] > :has(> .item__header)
+        )
+      )
+      .levelpage__target {
       display: none;
     }
   }
