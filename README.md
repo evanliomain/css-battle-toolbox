@@ -14,6 +14,7 @@ Features :
 - 🖼️ See how a `border-image` is cut and laid out: its nine pieces numbered around the element on your code output, and in a panel opening under the output, the image cut by its slices next to the element and its widths, then the nine pieces laid out as in the border, each telling in plain words how it is resized, stretched or tiled and why it is missing. Drag the slices, widths and outsets, play the pieces to their place one by one, switch a repeat or `fill`, and press a piece to see it alone
 - ⛓️ Display your html tags outline/background on your code output
 - 🎚️ Switch all the output tools at once with groups you set up in the options
+- 📱 A Shorts mode to film your battle in 9:16: what the audience watches on a stage in the middle, every button beside it, your webcam in place of the target if you like, signed with your channel
 - 📷 Screenshot your code output, with the output tools switched on, and the DOM panel below it
 - 🏆 Display the top 10 leaderboard and your rank
 - 🤏 A tool to find shorter css unit (integration of https://u9kels.csb.app/)

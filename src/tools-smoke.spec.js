@@ -30,6 +30,7 @@ const TOOLS = [
   "./mode-menu.js",
   "./dowload-tools.js",
   "./screenshot-tools.js",
+  "./shorts-tools.js",
 ];
 
 function stubChrome() {

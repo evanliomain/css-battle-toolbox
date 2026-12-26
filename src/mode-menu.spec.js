@@ -92,8 +92,18 @@ describe("mode-menu", () => {
     expect(menu()).not.toBeNull();
     expect([...menu().querySelectorAll("nav > a")].map((a) => a.id)).toEqual([
       "increment-mode-toggle",
+      "shorts-mode-toggle",
       "go-to-options",
     ]);
+  });
+
+  it("leaves the Shorts mode out of a Versus room", async () => {
+    window.history.replaceState({}, "", "/versus/play/123");
+    await import("./mode-menu.js");
+    await tick();
+
+    expect(menu()).not.toBeNull();
+    expect(document.getElementById("shorts-mode-toggle")).toBeNull();
   });
 
   it("draws an icon on the menu button and on each entry", async () => {

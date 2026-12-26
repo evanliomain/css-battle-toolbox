@@ -1,0 +1,455 @@
+/*
+ * The battle around a 9:16 stage, ready to be filmed for a YouTube Short: what
+ * the audience watches is on the stage, every button is beside it.
+ *
+ * Nothing moves in the page: the pieces of the stage are pinned over it with
+ * `position: fixed`, which takes them out of the scroll of their column.
+ */
+body.cbt-shorts {
+  /* The stage is 1080 x 1920 of these, the size of a Short. */
+  --cbt-u: calc(100vh / 1920);
+  --cbt-stage-width: round(down, calc(1080 * var(--cbt-u)), 1px);
+  --cbt-stage-left: round(
+    down,
+    calc((100vw - var(--cbt-stage-width)) / 2),
+    1px
+  );
+  --cbt-gap: calc(32 * var(--cbt-u));
+  /*
+   * What YouTube lays over a Short, measured on a phone: its icons down to 97,
+   * the name of the channel from 1635, the like and comment buttons right of
+   * 906 from 1157 on. The sides may lose 30.
+   */
+  --cbt-code-top: calc(148 * var(--cbt-u));
+  /* From edge to edge, a thin line between the two renders. */
+  --cbt-render-gap: calc(8 * var(--cbt-u));
+  --cbt-render-width: calc(
+    (var(--cbt-stage-width) - var(--cbt-render-gap)) / 2
+  );
+  --cbt-render-height: calc(var(--cbt-render-width) * 3 / 4);
+  --cbt-render-top: calc(1616 * var(--cbt-u) - var(--cbt-render-height));
+  --cbt-target-left: calc(var(--cbt-render-width) + var(--cbt-render-gap));
+  /*
+   * The tree grows upwards, over the code: html and body are always there, and
+   * past eight tags it scrolls.
+   */
+  --cbt-dom-row: calc(42 * var(--cbt-u));
+  --cbt-dom-height: calc(
+    clamp(2, var(--cbt-dom-rows, 0), 8) * var(--cbt-dom-row)
+  );
+  --cbt-dom-top: calc(
+    var(--cbt-render-top) - 56 * var(--cbt-u) - var(--cbt-dom-height)
+  );
+  /* tan(atan2()) turns two lengths into the plain number `scale` asks for. */
+  --cbt-shorts-scale: tan(atan2(var(--cbt-render-width), 400px));
+
+  overflow: hidden;
+
+  .v2-header,
+  .v2-footer,
+  [class^="BattleModeInfoPill-module"] {
+    display: none;
+  }
+
+  /* ——— Beside the stage ——— */
+
+  .page-content,
+  .container--fixed-height {
+    height: 100vh;
+    min-height: 0;
+  }
+
+  .container--fixed-height {
+    display: grid;
+    grid-template:
+      "output . editor" auto
+      "output . target" minmax(0, 1fr)
+      / minmax(0, 1fr) calc(100vw - 2 * var(--cbt-stage-left)) minmax(0, 1fr);
+  }
+
+  .container__item--output,
+  .container__item--editor,
+  .container__item--target {
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+  }
+
+  /* The room the render left. */
+  [class^="Preview-module"][class$="preview"] {
+    height: auto;
+  }
+
+  /* The column is narrower than cssbattle's own. */
+  .container__item--editor .item__header .pill--key {
+    display: none;
+  }
+
+  .container__item--output {
+    /* The way out of the mode never covers the last lines. */
+    padding-bottom: 64px;
+  }
+
+  #cbt-shorts-actions {
+    position: fixed;
+    bottom: 16px;
+    left: 20px;
+    z-index: 4;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    max-width: calc(var(--cbt-stage-left) - 40px);
+  }
+
+  #cbt-shorts-webcam {
+    flex: none;
+
+    &[aria-pressed="true"] {
+      outline: 2px solid var(--clr-brand, #ffdf00);
+    }
+  }
+
+  #cbt-shorts-exit,
+  #cbt-shorts-channel {
+    flex: none;
+  }
+
+  #cbt-shorts-channel-panel:not([hidden]) {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 0;
+    display: grid;
+    gap: 12px;
+    box-sizing: border-box;
+    width: min(320px, var(--cbt-stage-left) - 40px);
+    padding: 16px;
+    border: 1px solid var(--clr-border, #27313a);
+    border-radius: 12px;
+    background: var(--clr-editor-bg, #07080b);
+    color: var(--clr-text, #cbd1e1);
+
+    label {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      align-items: center;
+      margin: 0;
+    }
+
+    input {
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+    }
+
+    [type="color"] {
+      height: 32px;
+      padding: 2px;
+    }
+
+    [type="file"] {
+      padding: 0;
+      border: 0;
+      background: none;
+      font-size: 13px;
+    }
+  }
+
+  #cbt-shorts-webcam-device {
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid var(--clr-border, #27313a);
+    border-radius: 8px;
+    background: var(--clr-editor-bg, #07080b);
+    color: var(--clr-text, #cbd1e1);
+    font: inherit;
+    text-overflow: ellipsis;
+  }
+
+  .container__item--output {
+    grid-area: output;
+  }
+
+  .container__item--editor {
+    grid-area: editor;
+    /* Its menus open over the target's column. */
+    z-index: 4;
+  }
+
+  /* Over the buttons, now right under the header. */
+  .cbt-dropdown-options {
+    z-index: 5;
+  }
+
+  /* Without the code it is as low as its header, and would cut the menus. */
+  .container__item--editor > [class^="Editor-module"] {
+    overflow: visible;
+  }
+
+  .container__item--target {
+    grid-area: target;
+  }
+
+  /* ——— On the stage ——— */
+
+  #cbt-shorts-stage {
+    position: fixed;
+    top: 0;
+    left: var(--cbt-stage-left);
+    /* Low: cssbattle's dialogs and sidebars open over the stage. */
+    z-index: 1;
+    box-sizing: border-box;
+    width: var(--cbt-stage-width);
+    height: 100vh;
+    background: var(--clr-editor-bg, #07080b);
+    color: var(--clr-text, #cbd1e1);
+    font-family: ClashGrotesk, sans-serif;
+    font-size: calc(30 * var(--cbt-u));
+    line-height: 1.2;
+    /* Outside the stage, so that a 9:16 crop leaves it out. */
+    outline: 1px solid var(--clr-brand, #ffdf00);
+  }
+
+  .target-container {
+    /* cssbattle sets its own position inline. */
+    position: fixed !important;
+    top: var(--cbt-render-top);
+    left: var(--cbt-stage-left);
+    z-index: 2;
+    width: 400px;
+    height: 300px;
+    transform-origin: 0 0;
+    scale: var(--cbt-shorts-scale);
+  }
+
+  /* Back in its column behind the webcam: whoever plays still needs it. */
+  &:not(.cbt-shorts-webcam) .levelpage__target {
+    position: fixed;
+    top: var(--cbt-render-top);
+    left: calc(var(--cbt-stage-left) + var(--cbt-target-left));
+    z-index: 2;
+    width: var(--cbt-render-width);
+    max-width: none;
+    height: var(--cbt-render-height);
+  }
+
+  /* Left of the stage rather than of the render, which is too close to its edge. */
+  #output-groups {
+    right: calc(100vw - var(--cbt-stage-left));
+  }
+
+  .container__item--output:has(#output-groups) {
+    width: auto;
+
+    > .item__content {
+      padding-right: calc(1.25rem + var(--cbt-groups-room));
+      padding-left: 1.25rem;
+    }
+  }
+
+  /* The tree of the DOM, built along with the code. */
+  #dom-tool {
+    position: fixed;
+    top: var(--cbt-dom-top);
+    left: calc(var(--cbt-stage-left) + var(--cbt-gap));
+    z-index: 2;
+    align-content: start;
+    width: calc(var(--cbt-stage-width) - 2 * var(--cbt-gap));
+    height: var(--cbt-dom-height);
+    overflow: hidden auto;
+    font-size: calc(32 * var(--cbt-u));
+    line-height: var(--cbt-dom-row);
+
+    [data-dom-tool="main"] {
+      margin: 0;
+    }
+
+    .dom-element {
+      height: var(--cbt-dom-row);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .dom-title {
+      font-size: inherit;
+      /* Same hue as on the render, but readable on a phone: plain blue is not. */
+      color: light-dark(
+        var(--dom-level-color),
+        hsl(from var(--dom-level-color) h s max(l, 68))
+      );
+    }
+
+    .dom-eye svg {
+      width: calc(28 * var(--cbt-u));
+      height: calc(28 * var(--cbt-u));
+    }
+  }
+
+  .cm-theme {
+    position: fixed;
+    top: var(--cbt-code-top);
+    left: var(--cbt-stage-left);
+    z-index: 3;
+    width: var(--cbt-stage-width);
+    box-sizing: border-box;
+    height: calc(var(--cbt-dom-top) - 8 * var(--cbt-u) - var(--cbt-code-top));
+    border-bottom: 1px solid var(--clr-border, #27313a);
+  }
+
+  .cm-editor {
+    height: 100%;
+    outline: none !important;
+  }
+
+  .cm-editor,
+  .cm-scroller,
+  .cm-content {
+    font-size: calc(36 * var(--cbt-u)) !important;
+    line-height: 1.4 !important;
+  }
+
+  .cm-line {
+    padding: 0 var(--cbt-gap);
+  }
+
+  .cm-gutters {
+    display: none !important;
+  }
+
+  /* ——— Tools that follow the render ——— */
+
+  /* Drawn for a 400 x 300 render, then pinned over it. */
+  #cbt-clip-path,
+  #cbt-border-image {
+    transform-origin: 0 0;
+    scale: var(--cbt-shorts-scale);
+  }
+
+  /* Right of the stage: the editor's column, it follows, is there now. */
+  #cbt-border-image-sidebar .sidebar {
+    left: calc(var(--cbt-stage-left) + var(--cbt-stage-width) + 1px);
+    min-width: 0;
+  }
+
+  /* Out of the scroll of the target's column, as the target is. */
+  #cbt-ruler {
+    position: fixed;
+    z-index: 4;
+  }
+}
+
+/* One line, right under YouTube's icons. */
+.cbt-shorts__header {
+  position: absolute;
+  inset: calc(96 * var(--cbt-u)) var(--cbt-gap) auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cbt-gap);
+  height: calc(44 * var(--cbt-u));
+  line-height: 1;
+}
+
+.cbt-shorts__names {
+  overflow: hidden;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cbt-shorts__title {
+  margin-left: calc(8 * var(--cbt-u));
+  color: var(--clr-heading, #eff5fb);
+  font-size: calc(36 * var(--cbt-u));
+  font-weight: 600;
+}
+
+.cbt-shorts__chars {
+  color: var(--cbt-accent);
+  font-size: calc(44 * var(--cbt-u));
+  font-weight: 600;
+}
+
+.cbt-shorts__captions > *,
+.cbt-shorts__webcam {
+  position: absolute;
+  left: 0;
+  width: var(--cbt-render-width);
+}
+
+.cbt-shorts__captions > * {
+  top: calc(var(--cbt-render-top) - 44 * var(--cbt-u));
+  box-sizing: border-box;
+  padding-left: var(--cbt-gap);
+}
+
+.cbt-shorts__captions > .cbt-shorts__target,
+.cbt-shorts__webcam {
+  left: var(--cbt-target-left);
+}
+
+.cbt-shorts__score {
+  color: var(--cbt-accent);
+  font-weight: 600;
+}
+
+.cbt-shorts__webcam {
+  top: var(--cbt-render-top);
+  height: var(--cbt-render-height);
+  object-fit: cover;
+  /* cssbattle blurs every video of the page. */
+  filter: none;
+}
+
+body:not(.cbt-shorts-webcam) .cbt-shorts__webcam,
+.cbt-shorts-webcam .cbt-shorts__target {
+  display: none;
+}
+
+/*
+ * Right of html and body, the shortest rows of the tree and always its first:
+ * the only free spot YouTube never covers.
+ */
+.cbt-shorts__channel {
+  position: absolute;
+  top: var(--cbt-dom-top);
+  right: var(--cbt-gap);
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: calc(16 * var(--cbt-u));
+  max-width: calc(440 * var(--cbt-u));
+  height: calc(2 * var(--cbt-dom-row));
+  text-align: right;
+
+  img {
+    flex: none;
+    width: calc(84 * var(--cbt-u));
+    height: calc(84 * var(--cbt-u));
+    border-radius: 50%;
+  }
+}
+
+.cbt-shorts__channel-texts {
+  min-width: 0;
+
+  > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.cbt-shorts__channel-name {
+  color: var(--clr-heading, #eff5fb);
+  font-size: calc(36 * var(--cbt-u));
+  font-weight: 600;
+}
+
+.cbt-shorts__channel-link {
+  color: var(--cbt-accent);
+  font-size: calc(27 * var(--cbt-u));
+}

@@ -2,6 +2,7 @@ import "./ruler-tools.css";
 import { TARGET } from "./utils/battle-columns";
 import { htmlToElement } from "./utils/html-to-element";
 import { mount } from "./utils/mount";
+import { isShortsMode } from "./utils/shorts-mode";
 
 /** Size of every cssbattle target, whatever size the image is shown at. */
 const TARGET_WIDTH = 400;
@@ -21,10 +22,13 @@ mount("ruler-tools", {
       // Measured on every move rather than once: the image shrinks with the
       // window, since cssbattle caps it at the width of its panel.
       const rect = img.getBoundingClientRect();
-      const parentRect = parent.getBoundingClientRect();
+      // The Shorts layout pins the ruler to the window, not to the panel.
+      const origin = isShortsMode()
+        ? { left: 0, top: 0 }
+        : parent.getBoundingClientRect();
       Object.assign(ruler.style, {
-        left: `${rect.left - parentRect.left}px`,
-        top: `${rect.top - parentRect.top}px`,
+        left: `${rect.left - origin.left}px`,
+        top: `${rect.top - origin.top}px`,
         width: `${rect.width}px`,
         height: `${rect.height}px`,
       });

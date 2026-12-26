@@ -248,6 +248,18 @@ describe("screenshot-tools", () => {
       );
     });
 
+    it("leaves out the DOM panel in Shorts mode, wider than the output", async () => {
+      renderOutputPanel();
+      document.body.classList.add("cbt-shorts");
+      const { canvases } = stubImaging({ shotWidth: 1024 });
+      await mountTool();
+
+      await shoot();
+      document.body.classList.remove("cbt-shorts");
+
+      expect([canvases[0].width, canvases[0].height]).toEqual([400, 300]);
+    });
+
     it("leaves out a DOM panel with no size", async () => {
       renderOutputPanel();
       $("#dom-tool").getBoundingClientRect = rect(0, 0, 0, 0);

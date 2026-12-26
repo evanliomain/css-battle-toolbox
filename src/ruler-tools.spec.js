@@ -106,6 +106,20 @@ describe("ruler-tools", () => {
     expect(distance("y")).toBe("0");
   });
 
+  it("is placed from the window in Shorts mode, where it is pinned to it", async () => {
+    renderTargetPanel();
+    await import("./ruler-tools.js");
+    await tick();
+
+    hover(0, 0);
+    expect([ruler().style.left, ruler().style.top]).toEqual(["20px", "20px"]);
+
+    document.body.classList.add("cbt-shorts");
+    hover(0, 0);
+    document.body.classList.remove("cbt-shorts");
+    expect([ruler().style.left, ruler().style.top]).toEqual(["40px", "70px"]);
+  });
+
   it("crosses the rulers under the cursor", async () => {
     renderTargetPanel();
 

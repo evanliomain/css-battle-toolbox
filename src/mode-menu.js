@@ -2,6 +2,7 @@ import "./mode-menu.css";
 import { htmlToElement } from "./utils/html-to-element";
 import { mount } from "./utils/mount";
 import { openOptions } from "./utils/open-options";
+import { isSoloPlayPage } from "./utils/spa-router";
 
 let toggleKey = "I";
 
@@ -101,6 +102,7 @@ function menuTemplate() {
             <kbd class="pill pill--key">Ctrl</kbd> <kbd class="pill pill--key">Shift</kbd> <kbd id="toggle-key-letter" class="pill pill--key">${toggleKey}</kbd>
           </span>
         </a>
+        ${isSoloPlayPage() ? shortsEntryTemplate() : ""}
         <hr />
         <a href="#" id="go-to-options">
           ${settingsIconTemplate()}
@@ -112,7 +114,22 @@ function menuTemplate() {
   </div>`;
 }
 
+/** Wired by shorts-tools.js, on the solo page only. */
+function shortsEntryTemplate() {
+  return `<a href="#" id="shorts-mode-toggle">
+          ${shortsIconTemplate()}
+          <span>Toggle Shorts mode</span>
+          <span></span>
+        </a>`;
+}
+
 // Icons
+
+function shortsIconTemplate() {
+  return `<svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M8 1h8a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3Zm0 2a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1Zm2 5.5v7l5.5-3.5Z" />
+  </svg>`;
+}
 
 function menuIconTemplate() {
   return `<svg xmlns="http://www.w3.org/2000/svg" version="1.1"
