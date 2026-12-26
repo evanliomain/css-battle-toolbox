@@ -55,6 +55,7 @@ export default defineManifest(async (env) => ({
         "src/mode-menu.js",
         "src/dowload-tools.js",
         "src/screenshot-tools.js",
+        "src/shorts-tools.js",
       ],
       matches: ["https://cssbattle.dev/*"],
       run_at: "document_idle",

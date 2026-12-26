@@ -5,6 +5,7 @@ import { download, getFormattedDate } from "./utils/download";
 import { htmlToElement } from "./utils/html-to-element";
 import { mount } from "./utils/mount";
 import { removeStale } from "./utils/remove-stale";
+import { isShortsMode } from "./utils/shorts-mode";
 import { showSnackbar } from "./utils/snackbar";
 import { targetId } from "./utils/spa-router";
 
@@ -50,10 +51,10 @@ async function screenshot(targetContainer) {
   const { strScreenshotAction: action = "download" } =
     await chrome.storage.sync.get("strScreenshotAction");
 
-  // #dom-tool belongs to dom-tools, which mounts on its own.
-  const png = capture(
-    visibleRect([targetContainer, document.getElementById("dom-tool")]),
-  );
+  // #dom-tool belongs to dom-tools, which mounts on its own. The Shorts layout
+  // makes it as wide as the stage: the shot would take the target as well.
+  const domPanel = isShortsMode() ? null : document.getElementById("dom-tool");
+  const png = capture(visibleRect([targetContainer, domPanel]));
 
   if ("download" !== action) {
     // Handed the promise rather than the blob, so the write starts while the

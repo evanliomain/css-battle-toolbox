@@ -1,3 +1,9 @@
+# 2.6.0
+
+- Shorts mode: Film your battle for a YouTube Short. From the toolbox menu, your code, the DOM tree, the output and the target gather on a 9:16 stage in the middle of the screen, with the name of the battle, the number of characters and the score you just got. Every button stays beside it, and the code keeps clear of what YouTube lays over a Short
+- Shorts mode: Put your webcam in place of the target, which moves beside the stage so that you still see it. Pick the webcam next to the button
+- Shorts mode: Sign your Shorts with the logo, the name, the link and the color of your channel, from the Channel button beside the stage
+
 # 2.5.0
 
 - Versus: The tools are back in Versus battles, next to the editor, the preview and the target. They no longer touch the timer nor your opponent's preview, and the solo and daily battles stay as they are
