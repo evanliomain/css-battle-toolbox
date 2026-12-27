@@ -65,6 +65,15 @@ describe("shorts-webcam", () => {
     expect(select().hidden).toBe(true);
   });
 
+  it("tells its shortcut with the site's tooltip", () => {
+    add();
+
+    expect(button().classList).toContain("hint--top");
+    expect(button().dataset.hint).toBe("Webcam (Ctrl+0)");
+    // The browser would show its own on top.
+    expect(button().hasAttribute("title")).toBe(false);
+  });
+
   it("shows the picture, without the sound", async () => {
     const stream = await turnOn();
 

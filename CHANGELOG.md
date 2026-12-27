@@ -1,3 +1,7 @@
+# 2.6.1
+
+- Shorts mode: Turn the webcam on or off with `Ctrl+0`, without leaving the keyboard. The tooltip of the Webcam button reminds you of it
+
 # 2.6.0
 
 - Shorts mode: Film your battle for a YouTube Short. From the toolbox menu, your code, the DOM tree, the output and the target gather on a 9:16 stage in the middle of the screen, with the name of the battle, the number of characters and the score you just got. Every button stays beside it, and the code keeps clear of what YouTube lays over a Short

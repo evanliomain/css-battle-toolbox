@@ -34,7 +34,7 @@ export function addWebcam(stage, actions) {
   // The parser leaves the property alone, and Chrome only autoplays muted.
   video.muted = true;
   const button = htmlToElement(
-    `<button type="button" id="cbt-shorts-webcam" class="button" aria-pressed="false" title="Webcam (Ctrl+0)">Webcam</button>`,
+    `<button type="button" id="cbt-shorts-webcam" class="button hint--top" aria-pressed="false" data-hint="Webcam (Ctrl+0)">Webcam</button>`,
   );
   const select = htmlToElement(
     `<select id="cbt-shorts-webcam-device" aria-label="Webcam to use" hidden></select>`,
