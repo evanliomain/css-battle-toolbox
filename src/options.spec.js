@@ -293,6 +293,23 @@ describe("options page", () => {
     });
   });
 
+  it("toggles every option by clicking on its switch", async () => {
+    await open();
+    $("addGroup").click();
+    const switches = [...document.querySelectorAll(".switch")];
+
+    expect(switches).not.toHaveLength(0);
+    switches.forEach((el) => {
+      const input = el.querySelector("input");
+      const before = input.checked;
+
+      // The drawn track covers the checkbox: it is what the mouse hits.
+      el.querySelector(".track").click();
+
+      expect(input.checked, input.id || input.dataset.tool).toBe(!before);
+    });
+  });
+
   it("resets the code template", async () => {
     stored = { strDefaultCode: "<p></p>" };
     await open();

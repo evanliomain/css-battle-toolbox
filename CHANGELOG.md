@@ -1,3 +1,7 @@
+# 2.6.2
+
+- Fix: The "Visible" and "On by default" switches of the output code tools can be toggled with the mouse in the options page
+
 # 2.6.1
 
 - Shorts mode: Turn the webcam on or off with `Ctrl+0`, without leaving the keyboard. The tooltip of the Webcam button reminds you of it
