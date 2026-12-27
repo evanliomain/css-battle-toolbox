@@ -34,7 +34,7 @@ export function addWebcam(stage, actions) {
   // The parser leaves the property alone, and Chrome only autoplays muted.
   video.muted = true;
   const button = htmlToElement(
-    `<button type="button" id="cbt-shorts-webcam" class="button" aria-pressed="false">Webcam</button>`,
+    `<button type="button" id="cbt-shorts-webcam" class="button" aria-pressed="false" title="Webcam (Ctrl+0)">Webcam</button>`,
   );
   const select = htmlToElement(
     `<select id="cbt-shorts-webcam-device" aria-label="Webcam to use" hidden></select>`,
@@ -118,6 +118,22 @@ export function addWebcam(stage, actions) {
       turnOff();
     }
   });
+
+  // On the capture phase, ahead of the editor, which would otherwise take the
+  // keystroke while it has the focus.
+  function onKeyDown(event) {
+    if (!isShortcut(event)) {
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    // A key held down must not turn the webcam on and off in a loop.
+    if (!event.repeat) {
+      button.click();
+    }
+  }
+  document.addEventListener("keydown", onKeyDown, true);
+
   select.addEventListener("change", () => {
     localStorage.setItem(DEVICE_KEY, select.value);
     turnOn();
@@ -128,10 +144,27 @@ export function addWebcam(stage, actions) {
   }
 
   return () => {
+    document.removeEventListener("keydown", onKeyDown, true);
     release();
     show(false);
     video.remove();
     button.remove();
     select.remove();
   };
+}
+
+/**
+ * Ctrl+0, next to the Ctrl+1 to Ctrl+9 of the output groups.
+ *
+ * Read from `code`, not `key`: on an AZERTY keyboard the digit row types `à`
+ * unless Shift is held.
+ */
+function isShortcut({ ctrlKey, metaKey, altKey, shiftKey, code }) {
+  return (
+    ctrlKey &&
+    !metaKey &&
+    !altKey &&
+    !shiftKey &&
+    ["Digit0", "Numpad0"].includes(code)
+  );
 }

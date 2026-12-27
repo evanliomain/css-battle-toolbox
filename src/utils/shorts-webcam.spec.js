@@ -187,4 +187,81 @@ describe("shorts-webcam", () => {
 
     expect(toast()).toBeUndefined();
   });
+
+  describe("keyboard shortcut", () => {
+    /** Dispatches a keydown from the editor, which has the focus. */
+    function press(init) {
+      const event = new KeyboardEvent("keydown", {
+        bubbles: true,
+        cancelable: true,
+        ...init,
+      });
+      $("#editor").dispatchEvent(event);
+      return event;
+    }
+
+    let editor;
+
+    beforeEach(() => {
+      document.body.insertAdjacentHTML("beforeend", `<div id="editor"></div>`);
+      editor = vi.fn();
+      $("#editor").addEventListener("keydown", editor);
+    });
+
+    it.each([
+      ["Ctrl+0", { code: "Digit0", key: "0" }],
+      ["Ctrl+0 on an AZERTY keyboard", { code: "Digit0", key: "à" }],
+      ["Ctrl+0 on the numeric keypad", { code: "Numpad0", key: "0" }],
+    ])("turns the webcam on, then off, with %s", async (_, init) => {
+      const stream = fakeStream();
+      getUserMedia.mockResolvedValueOnce(stream);
+      add();
+
+      const event = press({ ctrlKey: true, ...init });
+      await flush();
+      expect(isOn()).toBe(true);
+      expect(event.defaultPrevented).toBe(true);
+      expect(editor).not.toHaveBeenCalled();
+
+      press({ ctrlKey: true, ...init });
+      expect(isOn()).toBe(false);
+      expect(stream.track.stop).toHaveBeenCalledOnce();
+    });
+
+    it("toggles once while the key is held down", async () => {
+      getUserMedia.mockResolvedValueOnce(fakeStream());
+      add();
+      press({ ctrlKey: true, code: "Digit0" });
+      const held = press({ ctrlKey: true, code: "Digit0", repeat: true });
+      await flush();
+
+      expect(isOn()).toBe(true);
+      expect(held.defaultPrevented).toBe(true);
+      expect(editor).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ["without Ctrl", { code: "Digit0" }],
+      ["with Shift", { ctrlKey: true, shiftKey: true, code: "Digit0" }],
+      ["with Alt", { ctrlKey: true, altKey: true, code: "Digit0" }],
+      ["with Cmd", { ctrlKey: true, metaKey: true, code: "Digit0" }],
+      ["for another digit", { ctrlKey: true, code: "Digit1" }],
+    ])("lets the key through %s", (_, init) => {
+      add();
+      const event = press(init);
+
+      expect(getUserMedia).not.toHaveBeenCalled();
+      expect(event.defaultPrevented).toBe(false);
+      expect(editor).toHaveBeenCalledOnce();
+    });
+
+    it("gives the key back once removed", () => {
+      add();
+      remove();
+      const event = press({ ctrlKey: true, code: "Digit0" });
+
+      expect(getUserMedia).not.toHaveBeenCalled();
+      expect(event.defaultPrevented).toBe(false);
+    });
+  });
 });
